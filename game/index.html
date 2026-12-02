@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comma Chameleon — 10 Sentences · 1 Comma · 2 Meanings</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="stage" aria-label="Comma Chameleon word game">
+    <header class="masthead">
+      <div class="brand">
+        <div class="comma-mark" aria-hidden="true">,</div>
+        <div>
+          <p class="eyebrow">A punctuation rescue game</p>
+          <h1>COMMA<br>CHAMELEON</h1>
+        </div>
+      </div>
+      <div class="promise">
+        <strong>10 SENTENCES · 1 COMMA · 2 MEANINGS</strong>
+        <span>Move one comma. Change who gets eaten.</span>
+      </div>
+      <dl class="scoreboard" aria-label="Score">
+        <div><dt>SCORE</dt><dd id="score">0</dd></div>
+        <div><dt>STREAK</dt><dd id="streak">×0</dd></div>
+        <div><dt>LIVES</dt><dd id="lives">●●●</dd></div>
+        <div><dt>TIME</dt><dd id="timer">20</dd></div>
+      </dl>
+    </header>
+
+    <section class="board">
+      <article class="play-card">
+        <div class="round-row">
+          <span id="round-label">ROUND 1 / 10</span>
+          <div id="progress" class="progress" aria-hidden="true"></div>
+          <span id="difficulty">WARM-UP</span>
+        </div>
+
+        <div class="target">
+          <span class="target-kicker">MAKE IT MEAN</span>
+          <p id="target-text"></p>
+        </div>
+
+        <div id="sentence" class="sentence" aria-label="Choose where the comma goes"></div>
+
+        <div id="feedback" class="feedback neutral" role="status" aria-live="polite">
+          <span class="feedback-badge">?</span>
+          <p id="feedback-text">Click a glowing gap — or press its number key.</p>
+          <button id="next-button" class="next-button" type="button" hidden>NEXT SENTENCE →</button>
+        </div>
+      </article>
+
+      <aside class="rail">
+        <section class="how-card">
+          <h2>HOW TO PLAY</h2>
+          <ol>
+            <li><b>Read the target meaning.</b></li>
+            <li><b>Drop the comma</b> into one glowing gap.</li>
+            <li><b>Save the sentence</b> before the clock runs out.</li>
+          </ol>
+          <p class="controls"><kbd>1</kbd>–<kbd>9</kbd> choose a gap<br><kbd>Enter</kbd> next sentence</p>
+        </section>
+
+        <section class="meaning-card">
+          <span>WITHOUT YOUR COMMA</span>
+          <p id="plain-meaning"></p>
+          <div class="meaning-arrow">↓ ONE COMMA LATER ↓</div>
+          <span>YOUR SENTENCE WILL MEAN</span>
+          <p id="chosen-meaning">Choose a gap to reveal the twist.</p>
+        </section>
+
+        <button id="restart-button" class="restart-button" type="button">↺ RESTART GAME</button>
+      </aside>
+    </section>
+
+    <section id="overlay" class="overlay">
+      <div class="overlay-card">
+        <div class="overlay-comma" aria-hidden="true">,</div>
+        <p class="eyebrow">The smallest mark. The biggest misunderstanding.</p>
+        <h2 id="overlay-title">Can one comma save Grandma?</h2>
+        <p id="overlay-copy">Read the target, place the comma, and stop ten sentences from meaning the wrong thing.</p>
+        <div class="example" aria-label="Example">
+          <span>Let's eat Grandma.</span>
+          <b>→</b>
+          <span>Let's eat<b class="example-comma">,</b> Grandma.</span>
+        </div>
+        <div id="final-stats" class="final-stats" hidden></div>
+        <button id="start-button" class="start-button" type="button">START RESCUING →</button>
+        <small>Mouse or number keys · 10 rounds · 3 lives · 20 seconds each</small>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./comma-game.js"></script>
+</body>
+</html>
